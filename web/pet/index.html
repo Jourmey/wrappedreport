@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07060d">
+<title>2026 年度养成计划 · 宠物蛋报告</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viewport" id="viewport">
+  <canvas id="scene" aria-label="年度宠物蛋场景"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <!-- 开场：明亮编辑风封面 -->
+  <div class="overlay intro" id="introOv">
+    <div class="hero-bg" aria-hidden="true">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+      <i class="pix p1"></i><i class="pix p2"></i><i class="pix p3"></i><i class="pix p4"></i>
+    </div>
+
+    <div class="r-top intro-top">
+      <span class="r-brand">WRAPPED REPORT · 2026</span>
+      <span class="intro-top-right">
+        <span class="r-who" id="memberName">—</span>
+        <button class="hud-btn" id="muteBtn" aria-label="开关声音">♪</button>
+      </span>
+    </div>
+
+    <div class="intro-head">
+      <div class="hero-kicker">ANNUAL PET EGG · 2026</div>
+      <h1 class="intro-title">打开你的<br><span>年度宠物蛋</span></h1>
+      <p class="intro-sub">把这一年的每一次提交、每一行代码<br>喂给它，看它破壳而出</p>
+    </div>
+
+    <div class="pet-stage intro-stage">
+      <div class="pet-card intro-card">
+        <canvas id="introEgg" width="96" height="128" aria-label="年度宠物蛋"></canvas>
+        <span class="pet-no">NO. 2026</span>
+        <span class="pet-sticker" id="introSticker">?</span>
+        <span class="pet-tape t1"></span><span class="pet-tape t2"></span>
+      </div>
+    </div>
+
+    <div class="intro-bottom">
+      <!-- 人员切换仅调试用：URL 加 ?debug=1 才显示 -->
+      <div class="picker hidden" id="picker">
+        <button class="picker-arrow" id="prevMember" aria-label="上一位">‹</button>
+        <div class="member-chip"><span id="memberMeta">—</span></div>
+        <button class="picker-arrow" id="nextMember" aria-label="下一位">›</button>
+      </div>
+      <div class="ticker intro-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>2026 年度养成计划 ★ 每一次提交 都是养分 ★ 打开你的年度宠物蛋 ★</span>
+          <span>2026 年度养成计划 ★ 每一次提交 都是养分 ★ 打开你的年度宠物蛋 ★</span>
+        </div>
+      </div>
+      <button class="intro-cta" id="startBtn">
+        <span class="ic-main">开始孵化 ▸</span>
+        <span class="ic-sub">点击开启 · 看看你的 2026</span>
+      </button>
+      <div class="intro-foot">数据来源：GitLab 提交记录 <span id="introYear"></span></div>
+    </div>
+  </div>
+
+  <!-- 年度数据报告（一页长卷）+ 孵化时刻 -->
+  <div class="overlay report hidden" id="reportOv">
+    <div class="result-scroll" id="reportScroll">
+
+      <!-- 1. 年度数字 -->
+      <section class="rsec r-numbers" id="secNums">
+        <div class="sec-head">
+          <span class="sec-no">01 / 年度数字</span>
+          <h2 class="sec-title">这一年，<br>你留下了这些数字</h2>
+        </div>
+        <div class="tiles" id="rTiles"></div>
+        <div class="beatbar">
+          <div class="beatbar-text"><b id="rBeaten" data-count="0">0</b><span>%</span></div>
+          <p>的队友被你甩在身后<br><small id="rShare"></small></p>
+        </div>
+        <div class="scroll-cue">继续下滑 · 看看你最常出没的教室 <span>↓</span></div>
+      </section>
+
+      <!-- 2. 年度主战场 -->
+      <section class="rsec r-repos" id="secRepos">
+        <div class="sec-head">
+          <span class="sec-no">02 / 年度主战场</span>
+          <h2 class="sec-title">最常出没的<br>教室</h2>
+        </div>
+        <div id="rRepoHero"></div>
+        <div class="barrows" id="rRepoBars"></div>
+        <div class="repo-foot" id="rRepoFoot"></div>
+      </section>
+
+      <!-- 3. 活跃节奏 -->
+      <section class="rsec r-rhythm" id="secRhythm">
+        <div class="sec-head">
+          <span class="sec-no">03 / 活跃节奏</span>
+          <h2 class="sec-title">你的 12 个月<br>能量曲线</h2>
+        </div>
+        <div class="month-chart" id="rMonths"></div>
+        <div class="rhythm-grid">
+          <div class="rg-card"><div class="rg-k">巅峰月份</div><div class="rg-v" id="rBestMonth">—</div><div class="rg-s" id="rBestMonthSub">—</div></div>
+          <div class="rg-card"><div class="rg-k">巅峰一天</div><div class="rg-v" id="rBestDay">—</div><div class="rg-s" id="rBestDaySub">—</div></div>
+          <div class="rg-card"><div class="rg-k">最长连续在线</div><div class="rg-v" id="rStreak">—</div><div class="rg-s">连续出勤天数</div></div>
+          <div class="rg-card"><div class="rg-k">最常出现的日子</div><div class="rg-v" id="rWeekday">—</div><div class="rg-s" id="rWeekdaySub">一周里你的主场</div></div>
+        </div>
+        <div class="week-chart" id="rWeek"></div>
+      </section>
+
+      <!-- 4. 年度人格 -->
+      <section class="rsec r-traits" id="secTraits">
+        <div class="sec-head">
+          <span class="sec-no">04 / 年度人格</span>
+          <h2 class="sec-title">你的年度人格<br>「<span id="rPetName2">—</span>」</h2>
+        </div>
+        <div class="trait-persona"><b id="rPersonaName2">—</b><span id="rTagline2"></span></div>
+        <p class="pet-desc" id="rPetDesc"></p>
+        <div class="trait-list" id="rTraits"></div>
+        <blockquote class="persona-desc" id="rPersonaDesc"></blockquote>
+        <div class="scroll-cue cue-dark">数据铺垫完毕 · 继续下滑开启孵化时刻 <span>↓</span></div>
+      </section>
+
+      <!-- 5. 孵化时刻：数据条化作能量轰进蛋里 -->
+      <section class="rsec r-hatch" id="secHatch">
+        <div class="sec-head">
+          <span class="sec-no">05 / 孵化时刻</span>
+          <h2 class="sec-title">把这一年的能量<br>全部喂给它</h2>
+        </div>
+        <div class="energy-bars" id="eBars"></div>
+        <div class="hatch-tip" id="hatchTip">长按蛋体 · 让每条数据轰进蛋里</div>
+        <div class="hatch-zone" id="hatchZone" role="button" aria-label="长按蛋注入能量">
+          <span class="egg-hold" id="eggHold">长按蛋注入</span>
+        </div>
+        <div class="hatch-cta">
+          <div class="hatch-progress"><i id="eTotal"></i></div>
+          <div class="hatch-hint" id="hatchHint">0 / 10 条数据已注入</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 孵化结果：破壳成功 -->
+  <div class="overlay result hidden" id="resultOv">
+    <div class="result-scroll" id="resultScroll">
+
+      <!-- Hero -->
+      <section class="rsec r-hero" id="secHero">
+        <div class="hero-bg" aria-hidden="true">
+          <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+          <i class="pix p1"></i><i class="pix p2"></i><i class="pix p3"></i><i class="pix p4"></i>
+        </div>
+        <div class="r-top">
+          <span class="r-brand">2026 · 年度养成计划</span>
+          <span class="r-who" id="rWho">@—</span>
+        </div>
+        <div class="hero-kicker">破壳成功 · 你的 2026 年度宠物</div>
+        <h1 class="r-petname" id="rPetName">—</h1>
+        <div class="r-persona">
+          <b id="rPersonaName">—</b>
+          <span id="rTagline"></span>
+        </div>
+        <div class="pet-stage">
+          <div class="pet-card">
+            <canvas id="petCard" width="96" height="128" aria-label="年度宠物形象"></canvas>
+            <span class="pet-no">NO. 2026</span>
+            <span class="pet-sticker" id="rPetSticker">#1</span>
+            <span class="pet-tape t1"></span><span class="pet-tape t2"></span>
+          </div>
+        </div>
+        <div class="hero-badges">
+          <span class="hb hb-rank">团队排名 <b id="rRankBig">#—</b></span>
+          <span class="hb hb-sub" id="rRankSub">击败团队 — 的队友</span>
+        </div>
+        <div class="ticker" aria-hidden="true"><div class="ticker-track" id="rTicker"></div></div>
+        <div class="scroll-cue">上滑查看年度寄语 <span>↓</span></div>
+      </section>
+
+      <!-- 年度寄语 -->
+      <section class="rsec r-quote" id="secQuote">
+        <div class="q-mark">“</div>
+        <p class="q-text" id="rQuote"></p>
+        <div class="q-sign" id="rSign">—— 2026 的你</div>
+        <div class="q-stamp" aria-hidden="true">2026<br>GRADUATED</div>
+        <div class="q-actions">
+          <button class="rbtn rbtn-ink" id="replayBtn">再养一次</button>
+          <button class="rbtn rbtn-ghost hidden" id="switchBtn">换一位同学 ▸</button>
+        </div>
+        <div class="q-foot">数据来源：GitLab 提交记录 · 部分趣味数据按提交量估算<br><span id="rDataEnd"></span></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 像素特效叠加层（透明，盖在报告页之上） -->
+  <canvas class="fx-overlay" id="fxOverlay" aria-hidden="true"></canvas>
+</div>
+
+<script src="data.js"></script>
+<script src="pixelfx.bundle.js"></script>
+<script src="pet.js"></script>
+</body>
+</html>

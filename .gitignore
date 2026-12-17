@@ -1,0 +1,31 @@
+.DS_Store
+*.log
+glpat-*
+
+# 真实数据、采集/构建脚本与内部文档不随仓库分发（示例数据见 web/pet/data.example.js）
+web/pet/data.js
+data/
+scripts/
+docs/baihu/
+docs/images/
+docs/classroom.png
+docs/design.md
+docs/product-faq.md
+docs/research-annual-report-opensource.md
+reference/
+.reference/
+vendor/claude-wrapped/
+
+# 旧版页面与旧数据（仅保留 web/pet 前端）
+web/index.html
+web/app.js
+web/styles.css
+web/game.html
+web/game.js
+web/game/
+web/report.html
+web/report.js
+web/report/
+web/team.html
+web/wrapped/
+web/data/
