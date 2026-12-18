@@ -116,15 +116,17 @@
 ## 快速开始
 
 ```bash
-# 1. 放入示例数据（真实数据不入库）
-cp web/pet/data.example.js web/pet/data.js
-
-# 2. 直接打开，或起一个静态服务器
+# 直接打开（无 data.js 时自动回退到示例数据 data.example.js）
 open web/pet/index.html
-# 或
+
+# 或起一个静态服务器
 python3 -m http.server 8000
 # → http://localhost:8000/web/pet/index.html?m=demo
 ```
+
+> 想换成真实数据时，按 [`data.example.js`](web/pet/data.example.js) 的结构生成 `web/pet/data.js` 覆盖即可（该文件已被 `.gitignore` 忽略，不会入库）。
+>
+> 在线预览：在仓库 Settings → Pages 选择 `master` 分支根目录部署后，访问 `https://<你的 GitHub 用户名>.github.io/wrappedreport/web/pet/index.html?m=demo` 即可（示例数据会自动兜底）。
 
 > 建议用手机或 Chrome DevTools 移动设备模拟（402 × 874）查看。
 
