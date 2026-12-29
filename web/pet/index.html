@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#07060d">
 <title>2026 年度养成计划 · 宠物蛋报告</title>
+<link rel="icon" id="favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23E2653A%22%20d=%22M2%201h12v1h-12zM1%202h14v1h-14zM1%203h4v1h-4zM11%203h4v1h-4zM1%204h4v1h-4zM11%204h4v1h-4zM1%205h3v1h-3zM12%205h3v1h-3zM1%206h3v1h-3zM12%206h3v1h-3zM1%207h2v1h-2zM13%207h2v1h-2zM1%208h2v1h-2zM13%208h2v1h-2zM1%209h2v1h-2zM13%209h2v1h-2zM1%2010h2v1h-2zM13%2010h2v1h-2zM1%2011h2v1h-2zM13%2011h2v1h-2zM1%2012h3v1h-3zM12%2012h3v1h-3zM1%2013h4v1h-4zM11%2013h4v1h-4zM2%2014h12v1h-12z%22/%3E%3Cpath%20fill=%22%23F3EEE3%22%20d=%22M5%203h6v1h-6zM5%204h1v1h-1zM7%204h4v1h-4zM4%205h1v1h-1zM7%205h5v1h-5zM4%206h1v1h-1zM6%206h4v1h-4zM11%206h1v1h-1zM3%207h5v1h-5zM10%207h3v1h-3zM3%208h5v1h-5zM10%208h3v1h-3zM3%209h2v1h-2zM6%209h7v1h-7zM3%2010h7v1h-7zM3%2011h4v1h-4zM8%2011h1v1h-1zM4%2012h4v1h-4zM5%2013h3v1h-3z%22/%3E%3Cpath%20fill=%22%23FFFFFF%22%20d=%22M6%204h1v1h-1zM5%205h2v1h-2zM5%206h1v1h-1z%22/%3E%3Cpath%20fill=%22%23FFC53D%22%20d=%22M10%206h1v1h-1zM8%207h2v1h-2zM8%208h2v1h-2zM5%209h1v1h-1zM7%2011h1v1h-1zM8%2012h1v1h-1z%22/%3E%3Cpath%20fill=%22%23D5CBB6%22%20d=%22M10%2010h3v1h-3zM9%2011h4v1h-4zM9%2012h3v1h-3zM8%2013h3v1h-3z%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +13,44 @@
   <canvas id="scene" aria-label="年度宠物蛋场景"></canvas>
   <div class="vignette" aria-hidden="true"></div>
   <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <!-- 企业账号扫码登录门（http(s) 访问且服务端启用 SSO 时显示；file:// 或 ?debug=1 跳过） -->
+  <div class="overlay intro login hidden" id="loginOv">
+    <div class="hero-bg" aria-hidden="true">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+      <i class="pix p1"></i><i class="pix p2"></i><i class="pix p3"></i><i class="pix p4"></i>
+    </div>
+
+    <div class="r-top intro-top">
+      <span class="r-brand">WRAPPED REPORT · 2026</span>
+      <span class="intro-top-right">
+        <button class="hud-btn" id="muteBtn0" aria-label="开关声音">♪</button>
+      </span>
+    </div>
+
+    <div class="intro-head">
+      <div class="hero-kicker">SSO LOGIN · 企业账号</div>
+      <h1 class="intro-title">企业账号扫码<br><span>登录年度报告</span></h1>
+      <p class="intro-sub">用企业账号验证身份，<br>为你打开属于自己的年度宠物蛋</p>
+    </div>
+
+    <div class="login-stage">
+      <div class="login-card">
+        <div class="login-badge"><span>企业账号</span><em>扫码</em></div>
+        <div class="login-card-title">企业账号扫码登录</div>
+        <div class="login-card-sub">仅明叔团队伙伴可查看个人报告<br>名单外的伙伴将进入团队版</div>
+      </div>
+    </div>
+
+    <div class="intro-bottom">
+      <div class="login-err hidden" id="loginErr"></div>
+      <button class="intro-cta" id="ssoLoginBtn">
+        <span class="ic-main" id="ssoLoginMain">企业账号扫码登录 ▸</span>
+        <span class="ic-sub" id="ssoLoginSub">点击前往企业账号登录页</span>
+      </button>
+      <div class="intro-foot">登录后自动识别你的年度宠物蛋 · 数据来源：GitLab / 质量 / 云平台</div>
+    </div>
+  </div>
 
   <!-- 开场：明亮编辑风封面 -->
   <div class="overlay intro" id="introOv">
@@ -24,14 +63,16 @@
       <span class="r-brand">WRAPPED REPORT · 2026</span>
       <span class="intro-top-right">
         <span class="r-who" id="memberName">—</span>
+        <button class="sso-logout hidden" id="logoutBtn">退出</button>
         <button class="hud-btn" id="muteBtn" aria-label="开关声音">♪</button>
       </span>
     </div>
 
     <div class="intro-head">
       <div class="hero-kicker">ANNUAL PET EGG · 2026</div>
-      <h1 class="intro-title">打开你的<br><span>年度宠物蛋</span></h1>
-      <p class="intro-sub">把这一年的每一次提交、每一行代码<br>喂给它，看它破壳而出</p>
+      <h1 class="intro-title" id="introTitle">打开你的<br><span>年度宠物蛋</span></h1>
+      <p class="intro-sub" id="introSub">把这一年的每一次提交、每一行代码<br>喂给它，看它破壳而出</p>
+      <p class="login-note hidden" id="ssoNotice"></p>
     </div>
 
     <div class="pet-stage intro-stage">
@@ -57,15 +98,16 @@
         </div>
       </div>
       <button class="intro-cta" id="startBtn">
-        <span class="ic-main">开始孵化 ▸</span>
-        <span class="ic-sub">点击开启 · 看看你的 2026</span>
+        <span class="ic-main" id="startMain">开始孵化 ▸</span>
+        <span class="ic-sub" id="startSub">点击开启 · 看看你的 2026</span>
       </button>
-      <div class="intro-foot">数据来源：GitLab 提交记录 <span id="introYear"></span></div>
+      <div class="intro-foot">数据来源：GitLab 提交记录 · 质量平台 · 云构建平台 <span id="introYear"></span></div>
     </div>
   </div>
 
   <!-- 年度数据报告（一页长卷）+ 孵化时刻 -->
   <div class="overlay report hidden" id="reportOv">
+    <button class="hud-btn report-mute" id="muteBtn2" aria-label="开关声音">♪</button>
     <div class="result-scroll" id="reportScroll">
 
       <!-- 1. 年度数字 -->
@@ -75,11 +117,12 @@
           <h2 class="sec-title">这一年，<br>你留下了这些数字</h2>
         </div>
         <div class="tiles" id="rTiles"></div>
-        <div class="beatbar">
+        <div class="beatbar" id="rBeatbar">
           <div class="beatbar-text"><b id="rBeaten" data-count="0">0</b><span>%</span></div>
           <p>的队友被你甩在身后<br><small id="rShare"></small></p>
         </div>
-        <div class="scroll-cue">继续下滑 · 看看你最常出没的教室 <span>↓</span></div>
+        <div class="lowdata-note hidden" id="rLowNote"></div>
+        <div class="scroll-cue" id="numsCue">继续下滑 · 看看你最常出没的教室 <span>↓</span></div>
       </section>
 
       <!-- 2. 年度主战场 -->
@@ -109,27 +152,94 @@
         <div class="week-chart" id="rWeek"></div>
       </section>
 
-      <!-- 4. 年度人格 -->
+      <!-- 4. 年度贡献日历（GitLab 热力图） -->
+      <section class="rsec r-calendar" id="secCalendar">
+        <div class="sec-head">
+          <span class="sec-no">04 / 年度贡献日历</span>
+          <h2 class="sec-title">每一天<br>都有你的印记</h2>
+        </div>
+        <div class="cal-card">
+          <div class="cal-top">
+            <div class="cal-tabs" id="rCalTabs" role="tablist" aria-label="热力图口径切换">
+              <button class="cal-tab active" data-metric="contributions" role="tab" aria-selected="true">贡献</button>
+              <button class="cal-tab" data-metric="commits" role="tab" aria-selected="false">提交</button>
+            </div>
+            <div class="cal-legend"><span>少</span><i class="cl lv0"></i><i class="cl lv1"></i><i class="cl lv2"></i><i class="cl lv3"></i><i class="cl lv4"></i><span>多</span></div>
+          </div>
+          <div class="cal-months" id="rCalMonths"></div>
+          <div class="cal-body">
+            <div class="cal-weekdays" aria-hidden="true"><span></span><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span></div>
+            <div class="cal-grid" id="rCalGrid" aria-label="2026 年度每日贡献热力图"></div>
+          </div>
+          <div class="cal-note" id="rCalNote">GitLab 贡献日历口径：Push · Merge Request · Issue · Comment</div>
+        </div>
+        <div class="cal-stats">
+          <div class="cs-card" style="--d:.05s">
+            <div class="cs-k" id="rCalTotalK">年度贡献</div>
+            <div class="cs-v"><b id="rCalTotal" data-count="0">0</b><small>次</small></div>
+          </div>
+          <div class="cs-card" style="--d:.1s">
+            <div class="cs-k" id="rCalDaysK">贡献活跃天</div>
+            <div class="cs-v"><b id="rCalDays" data-count="0">0</b><small>天</small></div>
+          </div>
+          <div class="cs-card" style="--d:.15s">
+            <div class="cs-k">峰值一天</div>
+            <div class="cs-v cs-date" id="rCalBest">—</div>
+            <div class="cs-s" id="rCalBestSub">—</div>
+          </div>
+          <div class="cs-card" style="--d:.2s">
+            <div class="cs-k" id="rCalStreakK">最长连续贡献</div>
+            <div class="cs-v"><b id="rCalStreak" data-count="0">0</b><small>天</small></div>
+          </div>
+        </div>
+        <div class="cal-foot" id="rCalFoot"></div>
+      </section>
+
+      <!-- 5. 年度构建与发布（云构建平台） -->
+      <section class="rsec r-builds" id="secBuilds">
+        <div class="sec-head">
+          <span class="sec-no">05 / 年度构建与发布</span>
+          <h2 class="sec-title">在云平台上<br>你按下了这些按钮</h2>
+        </div>
+        <div id="rBuildBody"></div>
+      </section>
+
+      <!-- 6. 质量数据平台（测试用例 / 上线守护 / 质量记录） -->
+      <section class="rsec r-baihu" id="secBaihu">
+        <div class="sec-head">
+          <span class="sec-no">06 / 质量数据平台</span>
+          <h2 class="sec-title">在质量平台上<br>你守护了这些上线</h2>
+        </div>
+        <div id="rBaihuBody"></div>
+      </section>
+
+      <!-- 7. 年度人格 -->
       <section class="rsec r-traits" id="secTraits">
         <div class="sec-head">
-          <span class="sec-no">04 / 年度人格</span>
-          <h2 class="sec-title">你的年度人格<br>「<span id="rPetName2">—</span>」</h2>
+          <span class="sec-no">07 / 年度人格</span>
+          <h2 class="sec-title">你的年度人格<br>「<span id="rPetName2">—</span>」<em class="pet-tier-inline" id="rPetTier2"></em></h2>
         </div>
         <div class="trait-persona"><b id="rPersonaName2">—</b><span id="rTagline2"></span></div>
         <p class="pet-desc" id="rPetDesc"></p>
-        <div class="trait-list" id="rTraits"></div>
+        <div class="radar-card">
+          <div class="radar-head">
+            <span class="radar-k" id="rRadarK">五维能力 · 团队排名</span>
+            <span class="radar-note">最高 5.0 · 最低 0.0</span>
+          </div>
+          <div class="radar-wrap" id="rTraits"></div>
+          <div class="radar-foot" id="rTraitsNote"></div>
+        </div>
         <blockquote class="persona-desc" id="rPersonaDesc"></blockquote>
-        <div class="scroll-cue cue-dark">数据铺垫完毕 · 继续下滑开启孵化时刻 <span>↓</span></div>
+        <div class="scroll-cue cue-dark" id="traitsCue">数据铺垫完毕 · 继续下滑开启孵化时刻 <span>↓</span></div>
       </section>
 
-      <!-- 5. 孵化时刻：数据条化作能量轰进蛋里 -->
+      <!-- 8. 孵化时刻：数据条化作能量轰进蛋里 -->
       <section class="rsec r-hatch" id="secHatch">
         <div class="sec-head">
-          <span class="sec-no">05 / 孵化时刻</span>
+          <span class="sec-no">08 / 孵化时刻</span>
           <h2 class="sec-title">把这一年的能量<br>全部喂给它</h2>
         </div>
         <div class="energy-bars" id="eBars"></div>
-        <div class="hatch-tip" id="hatchTip">长按蛋体 · 让每条数据轰进蛋里</div>
         <div class="hatch-zone" id="hatchZone" role="button" aria-label="长按蛋注入能量">
           <span class="egg-hold" id="eggHold">长按蛋注入</span>
         </div>
@@ -154,9 +264,12 @@
         </div>
         <div class="r-top">
           <span class="r-brand">2026 · 年度养成计划</span>
-          <span class="r-who" id="rWho">@—</span>
+          <span class="intro-top-right">
+            <span class="r-who" id="rWho">@—</span>
+            <button class="hud-btn" id="muteBtn3" aria-label="开关声音">♪</button>
+          </span>
         </div>
-        <div class="hero-kicker">破壳成功 · 你的 2026 年度宠物</div>
+        <div class="hero-kicker" id="rHeroKicker">破壳成功 · 你的 2026 年度宠物</div>
         <h1 class="r-petname" id="rPetName">—</h1>
         <div class="r-persona">
           <b id="rPersonaName">—</b>
@@ -166,16 +279,64 @@
           <div class="pet-card">
             <canvas id="petCard" width="96" height="128" aria-label="年度宠物形象"></canvas>
             <span class="pet-no">NO. 2026</span>
+            <span class="pet-tier" id="rPetTier">传说 ★★★★★</span>
             <span class="pet-sticker" id="rPetSticker">#1</span>
             <span class="pet-tape t1"></span><span class="pet-tape t2"></span>
           </div>
         </div>
         <div class="hero-badges">
-          <span class="hb hb-rank">团队排名 <b id="rRankBig">#—</b></span>
+          <span class="hb hb-rank"><span id="rRankLabel">团队排名</span> <b id="rRankBig">#—</b></span>
           <span class="hb hb-sub" id="rRankSub">击败团队 — 的队友</span>
         </div>
         <div class="ticker" aria-hidden="true"><div class="ticker-track" id="rTicker"></div></div>
-        <div class="scroll-cue">上滑查看年度寄语 <span>↓</span></div>
+        <div class="scroll-cue" id="heroCue">上滑查看你的年度合影 <span>↓</span></div>
+      </section>
+
+      <!-- 年度合影：五维相近 + 业务关联的队友同框 -->
+      <section class="rsec r-photo" id="secPhoto">
+        <div class="sec-head">
+          <span class="sec-no">合影 · 年度同框</span>
+          <h2 class="sec-title">这一年<br>和你同框的队友</h2>
+        </div>
+        <div class="photo-card">
+          <div class="photo-strip" id="rPhotoStrip" aria-label="年度合影"></div>
+          <div class="photo-mark"><span>2026 · 明叔团队年度合影</span><span>共 4 位同框</span></div>
+        </div>
+        <div class="photo-mates" id="rPhotoMates"></div>
+        <div class="scroll-cue">继续上滑 · 查看年度大合影 <span>↓</span></div>
+      </section>
+
+      <!-- 年度大合影：真实团体合影站位（全部队友 / 只看已孵化） -->
+      <section class="rsec r-group" id="secGroup">
+        <div class="sec-head">
+          <span class="sec-no">合影 · 年度大合影</span>
+          <h2 class="sec-title">年度大合影</h2>
+        </div>
+        <div class="group-top">
+          <div class="group-count"><span>已孵化</span><b id="rGroupCount" data-count="0">0</b><span>/ <span id="rGroupTotal">—</span> 位队友</span></div>
+          <span class="group-status" id="rGroupStatus">同步中…</span>
+        </div>
+        <div class="group-bar"><i id="rGroupBar"></i></div>
+        <div class="group-tools">
+          <div class="group-tabs" id="rGroupTabs" role="tablist" aria-label="大合影显示模式">
+            <button class="cal-tab active" data-mode="claimed" role="tab" aria-selected="true">只看已孵化</button>
+            <button class="cal-tab" data-mode="all" role="tab" aria-selected="false">全部队友</button>
+          </div>
+          <button class="group-refresh" id="rGroupRefresh" aria-label="刷新大合影">↻ 刷新</button>
+        </div>
+        <div class="group-photo">
+          <div class="gp-scene" id="rGroupStage" aria-label="年度大合影">
+            <canvas class="gp-bg" id="rGroupBg" aria-hidden="true"></canvas>
+            <div class="gp-banner" aria-hidden="true">★ 2026 · 明叔团队年度大合影 ★</div>
+            <div class="gp-crowd" id="rGroupCrowd"></div>
+          </div>
+          <div class="gp-caption">
+            <span>2026 · 明叔团队年度大合影</span>
+            <span id="rGroupCap">已孵化 0 / 0</span>
+          </div>
+        </div>
+        <div class="group-note" id="rGroupNote"></div>
+        <div class="scroll-cue cue-dark" id="groupCue">继续上滑 · 查看你的年度寄语 <span>↓</span></div>
       </section>
 
       <!-- 年度寄语 -->
@@ -188,7 +349,11 @@
           <button class="rbtn rbtn-ink" id="replayBtn">再养一次</button>
           <button class="rbtn rbtn-ghost hidden" id="switchBtn">换一位同学 ▸</button>
         </div>
-        <div class="q-foot">数据来源：GitLab 提交记录 · 部分趣味数据按提交量估算<br><span id="rDataEnd"></span></div>
+        <a class="q-github" id="qGithub" href="https://github.com/Jourmey/wrappedreport" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源项目 Jourmey/wrappedreport">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>github.com/Jourmey/wrappedreport</span>
+        </a>
+        <div class="q-foot">数据来源：GitLab 提交记录 · 质量平台 · 云构建平台 · 部分趣味数据按提交量估算</div>
       </section>
 
     </div>
@@ -199,6 +364,7 @@
 </div>
 
 <script src="data.js"></script>
+<script>if (!window.PET_DATA) document.write('<script src="data.example.js"><\/script>');</script>
 <script src="pixelfx.bundle.js"></script>
 <script src="pet.js"></script>
 </body>
