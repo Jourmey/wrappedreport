@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe2">
+<title>企业账号登录 · 正在跳转</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center;
+    background: #f6efe2; color: #161412;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .card {
+    max-width: 320px;
+    padding: 24px 26px;
+    background: #fff;
+    border: 3px solid #161412;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 #161412;
+    transform: rotate(-1.2deg);
+  }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #e2653a; text-transform: uppercase; }
+  .title { margin-top: 10px; font-size: 22px; font-weight: 900; line-height: 1.15; }
+  .sub { margin-top: 10px; font-size: 12px; line-height: 1.6; color: rgba(22, 20, 18, 0.66); }
+  a { color: #161412; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="kicker">SSO CALLBACK</div>
+  <div class="title" id="title">正在完成企业账号登录…</div>
+  <div class="sub" id="sub">稍等片刻，正在返回年度报告</div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var token = q.get('token') || '';
+  var next = '';
+  try {
+    next = sessionStorage.getItem('pet_sso_next_v1') || '';
+    sessionStorage.removeItem('pet_sso_next_v1');
+  } catch (e) { /* noop */ }
+  if (!next) {
+    // 回退到回调目录的上一级：/auth/callback -> /，/wrappedreport/auth/callback -> /wrappedreport/
+    next = location.pathname.replace(/auth\/callback\/?$/, '') || '/';
+  }
+  if (!next) next = '/';
+  if (token) {
+    next += (next.indexOf('?') >= 0 ? '&' : '?') + 'sso_token=' + encodeURIComponent(token);
+    location.replace(next);
+    return;
+  }
+  // 没有 token：回到主页面重新发起登录
+  document.getElementById('title').textContent = '未获取到登录凭证';
+  document.getElementById('sub').innerHTML = '请返回报告页重新点击「企业账号扫码登录」<br><a href="' + next.replace(/"/g, '&quot;') + '">返回报告页</a>';
+})();
+</script>
+</body>
+</html>
